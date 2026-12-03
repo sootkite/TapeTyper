@@ -1,4 +1,4 @@
-# TapeTyper
+<h1><img src="assets/logo/tapetyper-logo.svg" alt="TapeTyper" width="320"></h1>
 
 A simple, quick and minimalist label editor for Brother P-touch label printers.
 

@@ -18,6 +18,7 @@ or white version.
 | `tapetyper-icon-24.svg` | The icon at 24 px: the same as 32 px. |
 | `tapetyper-icon-16.svg` | The icon at 16 px: tilted tape, an upright T on whole pixels, no cut marks. |
 | `make-brand.py` | Builds the five SVGs above. |
+| `social-preview.png` | GitHub's social preview (1280×640, uploaded by hand under Settings → General): the logo 820 px wide over "Label editor for Brother P-touch printers" in DIN Dortmund Regular, 46 px, `#161616`, on the app's background `#F3F2EE`. |
 
 Size rule for the `.ico`: 16 px from the 16 file, 24 from the 24, 32 from the 32, and every size
 from 48 up from `tapetyper-icon.svg`. Each small file is drawn for exactly its size; do not
