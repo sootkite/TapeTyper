@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "settings": {
+  "tapeMm": 6,
+  "font": {
+   "family": "DIN Dortmund",
+   "weight": 400
+  },
+  "size": {
+   "mode": "auto"
+  },
+  "style": {
+   "bold": false,
+   "italic": false,
+   "caps": "all",
+   "underline": false,
+   "strike": false
+  },
+  "length": {
+   "mode": "fixed",
+   "mm": 40
+  },
+  "frame": "thin",
+  "frameRound": false,
+  "marginMm": 2,
+  "align": "center",
+  "cutMarks": "ticks",
+  "letterSpacing": "wide"
+ },
+ "labels": [
+  {
+   "id": "part1",
+   "content": {
+    "kind": "text",
+    "text": "Screws M3 × 10"
+   }
+  },
+  {
+   "id": "part2",
+   "content": {
+    "kind": "text",
+    "text": "Screws M4 × 16"
+   }
+  },
+  {
+   "id": "part3",
+   "content": {
+    "kind": "text",
+    "text": "Wall plugs 6 mm"
+   }
+  },
+  {
+   "id": "part4",
+   "content": {
+    "kind": "text",
+    "text": "Cable ties"
+   }
+  },
+  {
+   "id": "part5",
+   "content": {
+    "kind": "text",
+    "text": "Fuses 5 A"
+   }
+  },
+  {
+   "id": "part6",
+   "content": {
+    "kind": "text",
+    "text": "AA batteries"
+   }
+  },
+  {
+   "id": "part9",
+   "content": {
+    "kind": "text",
+    "text": ""
+   }
+  }
+ ],
+ "printed": {}
+}

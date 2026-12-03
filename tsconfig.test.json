@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["test/**/*", "src/renderer/**/*", "src/shared/**/*", "src/main/png.ts", "src/main/paths.ts", "src/main/store.ts", "src/main/parse.ts", "src/main/ptouch.ts", "src/main/printer.ts", "src/main/importFile.ts"]
+}

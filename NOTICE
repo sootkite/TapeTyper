@@ -1,0 +1,22 @@
+TapeTyper - label editor for Brother P-touch printers
+Copyright (C) 2026 sootkite
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program
+(the file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+The portable zip also contains:
+- Electron (MIT licence): LICENSE and LICENSES.chromium.html at the top of the zip.
+- ptouch.exe from ptouch-rs 0.15.7 by Huang Rui, unmodified (GPL-3.0-or-later):
+  licenses/ptouch-rs/, with its licence files; its source: source/ptouch-rs-0.15.7-source.zip.
+- The font DIN Dortmund (Regular and Bold), inside the app: a Modified Version of "Alte DIN
+  1451 Mittelschrift" by Peter Wiegel, renamed, under the SIL Open Font License 1.1:
+  licenses/DIN Dortmund/, with OFL.txt and FONTLOG.txt.
+- The source code of this TapeTyper version: source/TapeTyper-<version>-source.zip.

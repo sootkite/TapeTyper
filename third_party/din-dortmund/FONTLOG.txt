@@ -1,0 +1,36 @@
+FONTLOG for DIN Dortmund
+========================
+
+DIN Dortmund is a Modified Version of "Alte DIN 1451 Mittelschrift"
+by Peter Wiegel (www.peter-wiegel.de), a digitisation of the DIN 1451
+Mittelschrift lettering standard. It is licensed under the SIL Open Font
+License 1.1; see OFL.txt.
+
+The glyph outlines, metrics and character sets are unchanged from the
+original. The original family name is a Reserved Font Name under the
+OFL, so the modified fonts are released under a new name.
+
+Files
+-----
+DINDortmund-Regular.ttf  from din1451alt.ttf   (Version 1.002)
+DINDortmund-Bold.ttf     from din1451alt_g.ttf (Version 1.003,
+                         the "gepraegt" / embossed cut)
+
+Changes
+-------
+2026-11-22
+- The .notdef glyph (drawn for a character no installed font has) is a
+  rectangle outline in both cuts; it was empty, so such characters printed
+  as nothing. The stroke follows each cut's stem weight.
+
+2026-11-16
+- Family renamed to "DIN Dortmund"; full and PostScript names made unique
+  per style (DINDortmund-Regular, DINDortmund-Bold).
+- The gepraegt cut is flagged as Bold (OS/2 fsSelection, head macStyle),
+  so applications pair it with Regular as one Regular/Bold family.
+- Trademark name record removed, as it referred to the original name.
+- Description name record notes the origin of this Modified Version.
+
+Acknowledgements
+----------------
+Original design and digitisation: Peter Wiegel.

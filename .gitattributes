@@ -1,0 +1,2 @@
+test/fixtures/** -text
+third_party/** -text

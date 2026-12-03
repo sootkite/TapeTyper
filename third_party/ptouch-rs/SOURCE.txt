@@ -1,0 +1,14 @@
+ptouch.exe (next to TapeTyper.exe) is the command-line tool of ptouch-rs, version 0.15.7,
+by Huang Rui, unmodified. TapeTyper runs it as a separate program to print.
+
+Source code (version 0.15.7): in this zip, source/ptouch-rs-0.15.7-source.zip (GitHub's
+archive of the tag v0.15.7, unchanged). Also online:
+  https://github.com/vowstar/ptouch-rs/tree/v0.15.7
+Release:
+  https://github.com/vowstar/ptouch-rs/releases/tag/v0.15.7
+
+Licence: the distributed ptouch binaries are licensed GPL-3.0-or-later (see NOTICE).
+  LICENSE      GNU General Public License, version 3
+  LICENSE-MIT  MIT licence (applies to some parts of the source, see NOTICE)
+  NOTICE       the project's notice, including what is derived from ptouch-print
+These three files are copied unchanged from the ptouch-rs repository at tag v0.15.7.

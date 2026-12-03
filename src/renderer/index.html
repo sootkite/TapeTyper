@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>TapeTyper</title>
+</head>
+<body>
+  <main id="list"></main>
+  <footer id="bar">
+    <button id="printer" type="button" title="Check the printer again"><span id="printer-dot" class="dot"></span><span id="status"></span></button>
+    <button id="printer-info" type="button" hidden aria-label="Why the printer may not be found" aria-describedby="printer-tip"><svg class="icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg></button>
+    <span id="summary"></span>
+    <span id="message"></span>
+    <button id="clear" type="button" aria-haspopup="menu" title="Remove printed labels or clear the list">Clear <svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 10l3.5-3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span id="zoom" role="group" aria-label="Zoom">
+      <button id="zoom-out" type="button" title="Zoom out (Ctrl+−)" aria-label="Zoom out"><svg class="icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="zoom-value" type="button" disabled><span id="zoom-word">Zoom</span><span id="zoom-dots" aria-hidden="true" hidden></span></button>
+      <button id="zoom-in" type="button" title="Zoom in (Ctrl++)" aria-label="Zoom in"><svg class="icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </span>
+    <button id="dots" type="button" aria-pressed="false" title="Show the printer's dots: each dot as a square, as it prints" aria-label="Show the printer's dots"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h11v11h-11zM6.2 2.5v11M9.8 2.5v11M2.5 6.2h11M2.5 9.8h11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.6 3.6h1.5v1.5H3.6zM10.9 10.9h1.5v1.5h-1.5z" fill="currentColor"/></svg></button>
+    <button id="export" type="button" title="Save all labels as one PNG strip">Export PNG</button>
+    <span id="print-split">
+      <button id="print" type="button" class="primary" title="Nothing to print yet">Print</button><button id="print-menu" type="button" class="primary" aria-haspopup="menu" title="More print options" aria-label="More print options"><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 10l3.5-3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </span>
+  </footer>
+  <div id="printer-tip" role="tooltip" hidden>Still not found? Some setups need the WinUSB driver, which you can install with the Zadig tool.</div>
+  <div id="toast" role="status" aria-live="polite" hidden><span class="toast-text"></span><button type="button" class="toast-close" title="Dismiss" aria-label="Dismiss"><svg class="icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

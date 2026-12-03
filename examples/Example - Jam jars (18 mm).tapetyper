@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "settings": {
+  "tapeMm": 18,
+  "font": {
+   "family": "DIN Dortmund",
+   "weight": 400
+  },
+  "size": {
+   "mode": "auto"
+  },
+  "style": {
+   "bold": false,
+   "italic": false,
+   "caps": "none",
+   "underline": false,
+   "strike": false
+  },
+  "length": {
+   "mode": "longest"
+  },
+  "frame": "medium",
+  "frameRound": true,
+  "marginMm": 2,
+  "align": "center",
+  "cutMarks": "ticks",
+  "letterSpacing": "normal"
+ },
+ "labels": [
+  {
+   "id": "jam1",
+   "content": {
+    "kind": "text",
+    "text": "Strawberry jam\nJune 2026",
+    "spans": [
+     {
+      "start": 0,
+      "end": 14,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "jam2",
+   "content": {
+    "kind": "text",
+    "text": "Raspberry jam\nJuly 2026",
+    "spans": [
+     {
+      "start": 0,
+      "end": 13,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "jam3",
+   "content": {
+    "kind": "text",
+    "text": "Apricot jam\nAugust 2026",
+    "spans": [
+     {
+      "start": 0,
+      "end": 11,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "jam4",
+   "content": {
+    "kind": "text",
+    "text": "Blackcurrant\nAugust 2026",
+    "spans": [
+     {
+      "start": 0,
+      "end": 12,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "jam5",
+   "content": {
+    "kind": "text",
+    "text": "Plum & cinnamon\nSeptember 2026",
+    "spans": [
+     {
+      "start": 0,
+      "end": 15,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "jam9",
+   "content": {
+    "kind": "text",
+    "text": ""
+   }
+  }
+ ],
+ "printed": {}
+}

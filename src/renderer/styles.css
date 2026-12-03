@@ -1,0 +1,774 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The look (plan section 12, v0.11.0). Placement and wording follow the plan; this file
+   only decides how things look. Light only: labels are black on white. */
+:root {
+  --surface-0: #f3f2ee;
+  --surface-1: #faf9f5;
+  --surface-2: #fff;
+  --border: #0000001f;
+  --border-strong: #0000003d;
+  --border-stronger: #00000066;
+  --text-primary: #141413;
+  --text-secondary: #5f5e5a;
+  --text-muted: #888780;
+  --text-disabled: #b4b2a9;
+  /* One accent yellow (v0.35.0, from the redesign; it was blue #185fa5):
+     Print, the pressed segmented buttons, the selection, the insertion line, the drop outline,
+     focus rings and the right-click menu's label outline (3 px, so the light yellow reads),
+     and the dot behind a changed setting. Dark text on it (white on yellow is hard to read).
+     No text in the accent: a changed setting is black bold with a yellow dot (v0.37.0; until
+     then a dark gold #8a6a00). The caret is the text colour. */
+  --accent: #f5c518;
+  --accent-hover: #e0b30f;
+  --accent-soft: rgba(245, 197, 24, 0.4);
+  --on-accent: #161616;
+  /* Green only for the status dot and checkmarks, red only for errors. */
+  --ok: #3b6d11;
+  --ok-dot: #639922;
+  --danger: #a32d2d;
+  /* One control height and corner radius (8 px for menus and panels). */
+  --control-h: 28px;
+  --radius: 6px;
+  --radius-l: 8px;
+  --bar-height: 44px;
+  --panel-width: 196px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font: 13px "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  user-select: none;
+}
+
+/* Drawn icons take the text colour. */
+.icon { display: block; flex: none; }
+
+/* Thin, light scrollbars; darker on hover. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.16);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, 0.34); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+/* -- controls ------------------------------------------------------------------------------- */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-h);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--text-primary);
+  white-space: nowrap;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--border-stronger); }
+button:disabled { color: var(--text-disabled); cursor: default; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* Quiet buttons of the bottom bar: no border until hovered (Export PNG too, from v0.14.0).
+   Actions are in the primary text colour, status text in the secondary (v0.19.0). */
+#clear, #zoom button, #dots, #export, #printer-info {
+  color: var(--text-primary);
+  background: none;
+  border-color: transparent;
+}
+#clear:hover:not(:disabled), #zoom button:hover:not(:disabled), #dots:hover:not(:disabled), #export:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--border);
+}
+#clear:disabled, #zoom button:disabled, #dots:disabled, #export:disabled { color: var(--text-disabled); }
+/* Three groups (status | Clear, zoom, Dots | Export, Print), set apart by 16 px, no dividers. */
+#clear, #export { margin-left: 10px; }
+#dots { padding: 0 6px; }
+/* The info icon after "Printer not found" and its driver hint. */
+#printer-info { width: 24px; padding: 0; margin-left: -4px; color: var(--text-muted); }
+#printer-info[hidden] { display: none; }
+#printer-info:hover { color: var(--text-primary); }
+#printer-tip {
+  position: absolute;
+  z-index: 8;
+  max-width: 330px;
+  padding: 6px 10px;
+  line-height: 1.35;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+#printer-tip[hidden] { display: none; }
+/* The red ✕ in front of an error, in the bar's status and in the message panel. */
+.cross { color: var(--danger); font-weight: 600; }
+/* Dots looks pressed while on. */
+#dots.on {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.08);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Print is the only filled button (split: main part and menu arrow). */
+#print-split { display: flex; }
+#print-split[hidden] { display: none; }
+button.primary { font-weight: 600; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.primary:disabled { color: var(--text-disabled); background: var(--surface-2); border-color: var(--border-strong); }
+#print { border-radius: var(--radius) 0 0 var(--radius); }
+#print-menu { padding: 0 7px; border-left: 1px solid rgba(255, 255, 255, 0.6); border-radius: 0 var(--radius) var(--radius) 0; }
+#print-menu:disabled { border-left-color: var(--border-strong); }
+
+/* Zoom control: − Zoom +; away from the standard height the middle is the button "Reset",
+   outlined so it reads as a button (v0.17.0). */
+#zoom { display: flex; align-items: center; }
+#zoom button { padding: 0 7px; }
+#zoom #zoom-value { min-width: 52px; }
+#zoom #zoom-value.auto:disabled { color: var(--text-secondary); }
+/* Size dots under "Reset" (v0.18.0): one per size, the current filled in the primary colour,
+   the standard a hollow ring of 6 px (v0.19.0). Reset has no border, like the other bar
+   buttons, and its word stays on the bar's text line; the dots hang just under it. */
+#zoom #zoom-value { position: relative; }
+#zoom-dots { position: absolute; left: 50%; top: 21px; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; }
+#zoom-dots[hidden] { display: none; }
+#zoom-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); opacity: 0.5; }
+#zoom-dots i.on { background: var(--text-primary); opacity: 1; }
+#zoom-dots i.std { width: 6px; height: 6px; background: none; border: 1px solid var(--text-muted); opacity: 1; }
+#zoom-dots i.std.on { background: var(--text-primary); border-color: var(--text-primary); }
+
+/* Dropdowns: the closed control looks like a button. Tape and Length open the app's own menu
+   (v0.37.0, a button: ui/dropdown.ts); the Font list stays native (plan section 12). */
+select.setting, button.setting {
+  display: block;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 26px 0 8px;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 3.5L11.5 6' fill='none' stroke='%235f5e5a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  appearance: none;
+  cursor: pointer;
+}
+select.setting:hover, button.setting:hover:not(:disabled) { border-color: var(--border-stronger); }
+button.setting { text-align: left; white-space: nowrap; }
+button.setting .dropdown-text { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+/* -- list ----------------------------------------------------------------------------------- */
+
+/* Origin at the window's top-left so row positions can be snapped to device pixels. */
+#list {
+  position: absolute;
+  left: 0; top: 0; right: var(--panel-width);
+  bottom: var(--bar-height);
+  overflow: auto;
+  cursor: text;
+}
+/* The list's content: everything scrolls in it; its size is the scroll extent. */
+.list-content { position: relative; }
+/* The left column (number and length, checkmark, trash can): sticky, so labels scroll
+   sideways under it. */
+.gutter {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--surface-0);
+}
+
+/* Drag handle: the whole number column at full row height. The up/down cursor and the shade
+   on hover say "move this row" (the six-dot grip was removed in v0.16.1). */
+.row-handle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2px;
+  color: var(--text-secondary);
+  cursor: move;
+  touch-action: none;
+  border-radius: var(--radius);
+}
+/* Two lines: the row number, under it the length (v0.14.0). */
+.row-lines { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; line-height: 1.2; }
+.row-num { font-variant-numeric: tabular-nums; }
+.row-handle.current .row-num { color: var(--text-primary); font-weight: 600; }
+/* The label with the caret (v0.37.0): a yellow bar at the left edge of its left column, 2 px
+   clear at top and bottom. Not a band (removed in v0.14.0) and not an outline (that is the
+   right-clicked label). */
+.row-handle.current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  background: var(--accent);
+}
+/* Second line: the length, then the copies (v0.15.0): "×3" always, "×1" muted on hover and
+   on the label with the caret. */
+.row-sub { display: flex; gap: 0; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.row-len { white-space: nowrap; }
+.row-len:empty { display: none; }
+.row-cp { display: none; padding: 0 2px; margin-right: -2px; border-radius: 3px; cursor: pointer; }
+.row-cp::before { content: "\00a0·\00a0"; color: var(--text-secondary); }
+.row-cp.many { display: inline; color: var(--text-primary); }
+.row-handle.hot .row-cp:not(:empty), .row-handle.current .row-cp:not(:empty) { display: inline; }
+.row-cp:hover { background: rgba(0, 0, 0, 0.08); color: var(--text-primary); }
+.row-cp:empty { display: none !important; }
+.row-handle.quiet.current .row-cp:not(.many) { display: none; }
+.row-len.over { color: var(--danger); font-weight: 600; }
+.row-handle:hover, .row-handle.dragged { background: rgba(0, 0, 0, 0.05); }
+#list.dragging, #list.dragging * { cursor: move !important; }
+
+/* Checkmark slot: click toggles the printed mark (plan section 8). */
+.row-chk {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--ok);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.row-chk:hover { background: rgba(0, 0, 0, 0.06); }
+
+/* Delete button (a trash can): on hover and on the label with the caret; red on hover. */
+.row-del {
+  position: absolute;
+  display: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+}
+.row-del.show { display: flex; }
+.row-del:hover:not(:disabled) { color: var(--danger); background: rgba(163, 45, 45, 0.08); }
+
+canvas.label {
+  position: absolute;
+  image-rendering: pixelated;
+  outline: 1px solid var(--border-stronger);
+  /* The tape's white edges above and below the printed part (v0.29.0) are its padding. */
+  background: #fff;
+}
+/* The row being dragged (plan section 7, drag reorder). */
+canvas.label.dragged { opacity: 0.4; }
+/* The label a right-click menu acts on, while the menu is open. */
+canvas.label.target { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Longer than 1 m: red outline; the part past 1 m is drawn grey after a red line. */
+canvas.label.too-long { outline-color: var(--danger); }
+
+/* Hidden input that receives all text input (plan section 7). */
+#hidden-input {
+  position: fixed;
+  width: 2px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  /* A textarea from v0.21.0: no wrapping, no scrollbars, no resize grip. */
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 16px;
+}
+
+/* Caret and selection, drawn over the label bitmap. */
+.caret {
+  position: absolute;
+  z-index: 2;
+  background: var(--text-primary);
+  pointer-events: none;
+}
+.caret.blink { animation: caret-blink 1.06s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+/* Windows' "Show animations in Windows" off: a steady caret (v0.37.0). */
+@media (prefers-reduced-motion: reduce) { .caret.blink { animation: none; } }
+.selection {
+  position: absolute;
+  z-index: 1;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.selection.inactive { background: rgba(0, 0, 0, 0.15); }
+
+/* Empty list hint. */
+.empty-hint {
+  position: absolute;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* "Add series…" under the last label (v0.20.0): a quiet text button, an action in the primary
+   text colour like "More options". */
+.add-series { position: absolute; white-space: nowrap; }
+
+/* Drag reorder insertion line. */
+.insert-line {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* A file is dragged over the window (import). */
+body.drop-target #list { outline: 2px dashed var(--accent); outline-offset: -6px; }
+
+/* -- bottom bar ----------------------------------------------------------------------------- */
+
+#bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--bar-height);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
+}
+/* Status dot + printer text: one flat button (click checks the printer again). */
+#printer {
+  min-width: 0;
+  flex: 0 1 auto;
+  gap: 8px;
+  padding: 0 6px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  background: none;
+  border-color: transparent;
+}
+#printer:hover:not(:disabled) { background: rgba(0, 0, 0, 0.05); border-color: transparent; }
+#printer:disabled { color: var(--text-primary); }
+#status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--text-muted); }
+.dot.ready { background: var(--ok-dot); border-color: var(--ok-dot); }
+.dot.error { background: var(--danger); border-color: var(--danger); }
+.dot.checking { border-style: dotted; }
+.dot[hidden] { display: none; }
+#summary { margin-left: -12px; color: var(--text-secondary); white-space: nowrap; }
+#summary:empty { display: none; }
+/* Free space of the bar; shows "Printing… 0:12" while printing. */
+#message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+/* Messages: a small panel floating above the bar over the bottom left of the list, only while
+   there is a message; it wraps instead of cutting. White; an error is light red with a red
+   border and no mark in front (v0.19.0), so a ✕ only ever means "close". */
+#toast {
+  position: absolute;
+  left: 12px;
+  bottom: calc(var(--bar-height) + 8px);
+  max-width: calc((100% - var(--panel-width)) * 0.66);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  line-height: 1.35;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 6;
+}
+#toast[hidden] { display: none; }
+#toast.error { background: #fcebeb; border-color: var(--danger); }
+/* Links in a message (v0.32.0: recent lists at start): quiet, underlined, as actions. */
+.toast-link { height: auto; padding: 0; font: inherit; color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; }
+/* Recent lists under the empty-list hint (v0.32.0). */
+.recent-lists { margin-top: 14px; }
+.recent-lists[hidden] { display: none; }
+.recent-lists .recent-caption { margin-bottom: 2px; font-size: 11px; color: var(--text-secondary); }
+.recent-lists .recent-names { color: var(--text-secondary); }
+.recent-lists .text-btn { font: inherit; }
+/* The hint lets clicks through to the list; its recent-list buttons take them. */
+.recent-lists button { pointer-events: auto; }
+#toast.dismissible .toast-text { cursor: pointer; }
+.toast-close {
+  height: 18px;
+  padding: 0 3px;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+}
+.toast-close[hidden] { display: none; }
+.toast-close:hover:not(:disabled) { color: var(--text-primary); }
+
+/* Menus open upwards from the bottom bar, or at the pointer. */
+.menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 190px;
+  padding: 4px 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: auto;
+  padding: 6px 12px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.menu-item:hover:not(:disabled) { background: var(--surface-0); }
+/* The keyboard's entry (v0.37.0): the focus ring inside the entry, as wide as the menu. */
+.menu-item:focus-visible { outline-offset: -3px; background: var(--surface-0); }
+.menu-key { color: var(--text-secondary); }
+/* A thin line between menu entries ("Delete label" last, v0.19.0). */
+.menu-sep { height: 1px; margin: 4px 0; background: var(--border); }
+/* A menu with a current choice (copies): a checkmark in front of it. */
+.menu-item.checkable { justify-content: flex-start; padding-left: 26px; position: relative; }
+.menu-item.checked::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  margin-top: -4px;
+  border: solid var(--text-primary);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.menu.copies-menu { min-width: 64px; }
+
+/* -- settings panel ------------------------------------------------------------------------- */
+
+/* Fixed on the right, as tall as the list. */
+#settings {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: var(--bar-height);
+  width: var(--panel-width);
+  padding: 12px;
+  overflow-y: auto;
+  /* The scrollbar's 10 px are always kept free, so nothing moves when it comes (the "?" jumped
+     left when "More options" folded out in a low window), and they come off the right padding,
+     so the controls stay as wide as before (v0.36.1). */
+  scrollbar-gutter: stable;
+  padding-right: 2px;
+  background: var(--surface-1);
+  border-left: 1px solid var(--border);
+}
+#settings .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 14px; font-weight: 600; }
+/* The list's name (v0.32.0): a quiet button with a chevron, the whole width but the "?". */
+#settings .list-btn { display: flex; align-items: center; justify-content: flex-start; gap: 4px; flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 4px; margin-left: -4px; font-weight: 600; color: var(--text-primary); background: none; border-color: transparent; }
+#settings .list-btn:hover { border-color: var(--border-strong); }
+#settings .list-btn .list-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#settings .list-btn .chevron { flex: none; color: var(--text-secondary); }
+/* The list menu: every entry aligned with the checkmarked ones. */
+.menu.list-menu { min-width: 200px; max-width: 320px; }
+.menu.list-menu .menu-item { padding-left: 26px; }
+.menu.list-menu .menu-item span:first-child { overflow: hidden; text-overflow: ellipsis; }
+/* "?" in the heading (v0.22.0): quiet like the bar's icons, no border until hovered. */
+#settings .help-btn { width: 22px; height: 22px; padding: 0; color: var(--text-secondary); background: none; border-color: transparent; }
+#settings .help-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+/* "Clear all formatting (N)" right under the Style row (v0.22.0). */
+#settings .clear-all { margin-top: -4px; }
+/* Three groups with a faint line between them (v0.22.0): caption 4 px above its control,
+   controls 8 px apart within a group, 8 px above and below the lines (v0.28.0; 12 until then);
+   24 px before "More options". */
+#settings .group { margin-bottom: 8px; }
+#settings .group + .group { padding-top: 8px; border-top: 1px solid var(--border); }
+#settings .group:has(+ .more-btn) { margin-bottom: 24px; }
+#settings .field { display: block; margin-bottom: 8px; }
+#settings .group > .field:last-child, #settings .more-box > .field:last-child { margin-bottom: 0; }
+#settings .caption { display: block; margin-bottom: 4px; font-size: 11px; color: var(--text-secondary); }
+/* The printer's tape: right under its caption, the row as tall as the dropdown it replaces. */
+#settings .setting-fixed { height: var(--control-h); line-height: 1.3; }
+/* A list for another tape than the printer's (v0.32.0): two lines, "Use 12 mm" under it. */
+#settings .setting-fixed.mismatch { height: auto; min-height: var(--control-h); }
+#settings .use-tape { margin-top: 2px; }
+#settings .setting-fixed[hidden], #settings .setting[hidden] { display: none; }
+#settings .sz { color: var(--text-secondary); }
+#settings .sz.small { font-size: 11px; }
+/* Size (v0.28.0): "− value +" as one outlined row; the value, "Auto · 5.8 mm", opens a menu. */
+#settings .size-seg { display: flex; width: 100%; }
+/* − and + as wide as the style buttons, the letter height at the caption size, so "Fit two
+   lines · 2.6 mm" fits the panel's width, also beside its scrollbar. */
+#settings .size-seg .seg-btn { flex: 0 1 22px; width: auto; min-width: 16px; }
+/* The value never shrinks below its text: with the panel's scrollbar − and + give way first. */
+#settings .size-seg .size-value { flex: 1 0 auto; width: auto; padding: 0 2px; font-size: 13px; }
+#settings .size-value .sz { font-size: 11px; }
+#settings .size-text { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Menus under a panel control (Size, Tape, Length): as wide as the control. */
+.menu.panel-menu { min-width: 0; }
+/* A quiet text button: no border. "More options" is an action, so primary text (v0.19.0). */
+.text-btn {
+  height: auto;
+  padding: 2px 0;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+}
+.text-btn:hover:not(:disabled) { text-decoration: underline; }
+/* "More options" (v0.19.0): the accent colour while an option inside is changed, and so is the
+   caption of the changed option. */
+#settings .more-btn { width: 100%; justify-content: space-between; }
+#settings .more-btn.open .chevron { transform: rotate(180deg); }
+/* A change from the default (v0.37.0): black bold with a small yellow dot behind it; the same
+   for a label's own size in the right-click menu. */
+#settings .more-btn.changed, #settings .caption.changed { color: var(--text-primary); font-weight: 600; }
+#settings .more-btn.changed > span::after, #settings .caption.changed::after, .menu-stepper .stepper-value .own::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 1px 4px; vertical-align: middle; border-radius: 50%; background: var(--accent); }
+#settings .more-box { margin-top: 8px; }
+#settings .more-box[hidden] { display: none; }
+/* Length (v0.16.0): the dropdown and, with "Fixed", the mm field next to it. */
+#settings .length-row { display: flex; gap: 6px; }
+#settings .length-row .setting { flex: 1; min-width: 0; }
+#settings .fixed-box, #settings .mm-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  height: var(--control-h);
+  padding: 0 6px 0 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: text;
+}
+#settings .fixed-box[hidden], #settings .mm-box[hidden] { display: none; }
+#settings .fixed-box:focus-within, #settings .mm-box:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* The unit stands right after the number (v0.19.0): the input is as wide as its text. */
+#settings .fixed-mm, #settings .mm-input { field-sizing: content; width: auto; min-width: 1ch; max-width: 100%; padding: 0; font: inherit; color: var(--text-primary); background: none; border: 0; outline: none; user-select: text; }
+#settings .fixed-box .unit, #settings .mm-box .unit { color: var(--text-secondary); }
+/* Frame row (v0.16.3): the toggle, then the line width in mm while the frame is on. */
+#settings .frame-row { display: flex; align-items: center; gap: 6px; }
+
+/* Style buttons: one segmented control (plan section 12, v0.14.0), in the panel and in the
+   selection pop-up. On = filled with the accent, off = plain, mixed = half-filled. */
+/* No overflow clipping: the end buttons are rounded themselves, so a focused button's ring
+   shows whole (v0.37.0; the clipped ring showed as one edge or not at all). */
+.seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.seg-btn {
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  font-size: 13px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+}
+.seg-btn:first-child { border-left: 0; }
+.seg > :first-child { border-top-left-radius: calc(var(--radius) - 1px); border-bottom-left-radius: calc(var(--radius) - 1px); }
+.seg > :last-child { border-top-right-radius: calc(var(--radius) - 1px); border-bottom-right-radius: calc(var(--radius) - 1px); }
+/* The focused button above its neighbours, so they do not cover its ring. */
+.seg-btn:focus-visible { z-index: 1; }
+.seg-btn[data-style="italic"], .seg-btn[data-style="all"], .seg-btn[data-style="small"],
+.seg-btn[data-style="super"], .seg-btn[data-style="sub"] { font-weight: 600; }
+.seg-btn:hover:not(:disabled) { background: var(--surface-0); }
+.seg-btn.on, .seg-btn.on:hover:not(:disabled) { color: var(--on-accent); background: var(--accent); }
+/* Every chosen segment is in the accent, the default too (v0.37.0; the default was a pressed
+   grey from v0.28.0): the bold caption with its dot already says "changed". Disabled, the
+   choice stays faintly visible, without the accent (Align while it would change nothing). */
+.seg-btn.on:disabled { color: var(--text-disabled); background: rgba(0, 0, 0, 0.06); }
+.seg-btn.mixed, .seg-btn.mixed:hover:not(:disabled) { background: linear-gradient(135deg, rgba(245, 197, 24, 0.6) 50%, var(--surface-2) 50%); }
+
+/* Selection pop-up: above the selection, only while text is selected. */
+.sel-popup {
+  position: absolute;
+  z-index: 7;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: default;
+}
+.sel-popup[hidden] { display: none; }
+.sel-popup .seg { display: flex; }
+
+/* -- dev builds only ------------------------------------------------------------------------ */
+
+/* Render time per keystroke. */
+#dev-overlay {
+  position: absolute;
+  right: calc(var(--panel-width) + 8px);
+  bottom: calc(var(--bar-height) + 22px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font: 11px Consolas, monospace;
+  color: #fff;
+  background: rgba(20, 20, 19, 0.7);
+  pointer-events: none;
+}
+#dev-overlay.slow { background: rgba(163, 45, 45, 0.9); }
+#dev-overlay:empty { display: none; }
+
+/* The window could not start (v0.36.2): an error panel like the message panel's, over
+   everything, with what went wrong in a selectable block. */
+#start-error {
+  position: fixed;
+  z-index: 30;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 40px));
+  padding: 14px 16px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background: #fcebeb;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-l);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+body.start-failed #bar, body.start-failed #settings { visibility: hidden; }
+#start-error p { margin: 0 0 8px; }
+#start-error .start-error-title { font-weight: 600; }
+#start-error pre { margin: 0; max-height: 40vh; overflow: auto; padding: 8px; font-size: 11px; white-space: pre-wrap; user-select: text; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+/* -- dialog (v0.20.0) ------------------------------------------------------------------------- */
+
+/* Modal: a transparent backdrop over the whole window takes the clicks outside the dialog. */
+.modal-back { position: fixed; inset: 0; z-index: 20; }
+.modal-back[hidden] { display: none; }
+.dialog {
+  position: fixed;
+  z-index: 21;
+  top: 22px;
+  left: calc((100% - var(--panel-width)) / 2);
+  transform: translateX(-50%);
+  width: 330px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+.dialog[hidden] { display: none; }
+.dialog h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+.dialog .caption { display: block; margin-bottom: 4px; font-size: 11px; color: var(--text-secondary); }
+.text-input {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 8px;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  user-select: text;
+}
+.text-input:hover { border-color: var(--border-stronger); }
+.text-input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.series-fields { display: grid; grid-template-columns: 1fr 56px 56px 1fr; gap: 8px; }
+.series-fields .field { display: block; min-width: 0; }
+.series-preview {
+  min-height: 18px;
+  margin: 10px 0 12px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The reason a field is wrong wraps, so it is read whole. */
+.series-preview.reason { color: var(--danger); white-space: normal; }
+.dialog-acts { display: flex; justify-content: flex-end; gap: 8px; }
+/* "Add 24 labels" and "Add labels" in one width, so Cancel keeps its place. */
+.dialog-acts .primary { min-width: 116px; }
+
+/* The question before a print (v0.37.0): a line of text, the session checkbox, the buttons. */
+.ask-dialog .ask-text { margin: 0 0 12px; line-height: 1.45; }
+.ask-dialog .ask-skip { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 0 14px; color: var(--text-secondary); }
+.ask-dialog .ask-skip input { margin: 0; accent-color: var(--accent); }
+.ask-dialog .ask-skip input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* "Keys and about" (v0.22.0): wider than "Add series", scrolls inside when the window is low. */
+.help-dialog { width: 460px; display: flex; flex-direction: column; max-height: calc(100vh - var(--bar-height) - 44px); }
+.help-dialog .help-head p { margin: 0; line-height: 1.45; }
+.help-dialog .help-version { color: var(--text-primary); }
+.help-dialog .help-sub { color: var(--text-secondary); }
+/* The top of "Keys and about" (v0.37.0): the logo in place of the word in the title, the
+   version and the subtitle beside it. */
+.help-dialog .help-head { display: flex; flex: none; align-items: center; gap: 16px; margin: 2px 0 12px; }
+.help-dialog .help-logo { flex: none; width: 180px; }
+.help-dialog .help-logo svg { display: block; width: 100%; height: auto; }
+/* Text only for screen readers (the sheet's heading under the logo). */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.help-dialog .help-body { overflow-y: auto; min-height: 0; margin-bottom: 12px; user-select: text; }
+.help-dialog section + section { margin-top: 12px; }
+.help-dialog dl { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; margin: 0; }
+.help-dialog dt { color: var(--text-primary); }
+.help-dialog dd { margin: 0; color: var(--text-secondary); }
+.help-dialog p { margin: 0 0 6px; color: var(--text-secondary); line-height: 1.4; }
+
+/* The alignment row of the right-click menu (v0.24.0): caption left, three icon buttons right. */
+.menu-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 10px 4px 12px; }
+.menu-row-label { color: var(--text-primary); }
+.menu-row .seg-btn { width: 26px; }
+.align-seg .seg-btn { width: 30px; }
+/* A label's own size in the right-click menu (v0.31.0): "− value +"; the value grey while the
+   label follows the panel's size, the accent's text colour for its own. */
+.menu-stepper { display: flex; }
+.menu-stepper .seg-btn { width: 26px; }
+.menu-stepper .stepper-value { width: auto; min-width: 104px; padding: 0 6px; white-space: nowrap; }
+.menu-stepper .stepper-value .follows { color: var(--text-secondary); }
+.menu-stepper .stepper-value .own { color: var(--text-primary); font-weight: 600; }
+.menu-stepper .stepper-value .sz { color: var(--text-secondary); font-size: 11px; }
+
+/* Cut marks (v0.25.0): four icon buttons under "More options". */
+#settings .more-box .field + .field { margin-top: 8px; }
+.cut-seg .seg-btn { width: 34px; }
+.cut-seg .seg-btn .edge { opacity: 0.45; }
+
+/* Frame and margin as buttons (v0.26.0). */
+.frame-seg .seg-btn { width: 30px; }
+#settings .round-btn { width: 30px; }
+.margin-seg, .spacing-seg { display: flex; width: 100%; }
+/* Four words in the panel's width, also while it shows its scrollbar: the buttons share the
+   width by their words. */
+.margin-seg .seg-btn, .spacing-seg .seg-btn { flex: 1 1 auto; width: auto; min-width: 0; padding: 0; font-size: 11px; }
+#settings .custom-mm { margin-top: 6px; }
+
+/* The sheet's text takes the focus (keyboard scrolling): a quiet ring only for the keyboard. */
+/* It has the focus so the arrow keys scroll it, but no ring: it only shows text, and the
+   scrollbar says it scrolls (v0.37.0). */
+.help-dialog .help-body:focus, .help-dialog .help-body:focus-visible { outline: none; }

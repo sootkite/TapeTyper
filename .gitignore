@@ -1,0 +1,16 @@
+node_modules/
+out/
+dist/
+release/
+/ptouch-rs/
+*.log
+/tmp/
+/data/
+tapetyper.json
+/Lists/
+/local-test-output/
+
+# The maintainer's own rules for Claude Code (imports docs/private/CLAUDE.local.md)
+CLAUDE.local.md
+# The maintainer's private notes, with their own git repository
+/docs/private/

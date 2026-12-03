@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "settings": {
+  "tapeMm": 12,
+  "font": {
+   "family": "DIN Dortmund",
+   "weight": 400
+  },
+  "size": {
+   "mode": "auto"
+  },
+  "style": {
+   "bold": false,
+   "italic": false,
+   "caps": "none",
+   "underline": false,
+   "strike": false
+  },
+  "length": {
+   "mode": "longest"
+  },
+  "frame": "none",
+  "frameRound": false,
+  "marginMm": 2,
+  "align": "left",
+  "cutMarks": "line",
+  "letterSpacing": "normal"
+ },
+ "labels": [
+  {
+   "id": "fuse1",
+   "content": {
+    "kind": "text",
+    "text": "F1 · Kitchen",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse2",
+   "content": {
+    "kind": "text",
+    "text": "F2 · Living room",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse3",
+   "content": {
+    "kind": "text",
+    "text": "F3 · Bathroom",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse4",
+   "content": {
+    "kind": "text",
+    "text": "F4 · Oven",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse5",
+   "content": {
+    "kind": "text",
+    "text": "F5 · Washer",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse6",
+   "content": {
+    "kind": "text",
+    "text": "F6 · Garden",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuse9",
+   "content": {
+    "kind": "text",
+    "text": "F7 · ",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2,
+      "style": {
+       "bold": true
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "printed": {}
+}
