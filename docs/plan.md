@@ -1,6 +1,6 @@
 # TapeTyper – plan v7
 
-Document version: v7.31 (2026-12-03).
+Document version: v7.32 (2026-12-04).
 
 **TapeTyper** is a label editor for Brother P-touch printers. It renders its own labels and uses the ptouch-rs CLI only as its printer driver.
 
@@ -612,6 +612,7 @@ Wanted, but not scheduled.
 - **Find** (Ctrl+F): find a text in a long list. Bigger than polish: a find field, next and previous, how hits are drawn.
 - **Date placeholder:** a placeholder such as `{date}` in a label, filled in at print time. Open: the date format, whether the list shows the placeholder or the date.
 - **Sort the list:** right-click "Sort labels A–Z", in natural order ("Port 2" before "Port 10"), one undo step.
+- **A signed TapeTyper.exe:** Windows SmartScreen warns about an unknown publisher today (the README explains it). The way to try first is SignPath Foundation's free signing for open-source projects; the certificate then names SignPath Foundation as the publisher. It needs the zip built by GitHub Actions from the repository instead of `npm run package` on a PC, a "Code signing policy" section in the README, and their acceptance, which asks for a project with some users. `ptouch.exe` stays as ptouch-rs ships it. Open: whether they sign the exe of an Electron app.
 - **Maybe** (only if they prove useful):
   - Labels with the same text get a quiet marker on the row number (no dialog), so "Port 12" is not printed twice by mistake.
   - Pasting many lines fills the labels from the caret down (a column from Excel over existing labels) instead of inserting them; needs a clear rule first.
@@ -624,6 +625,7 @@ Wanted, but not scheduled.
 
 ## Changelog
 
+- v7.32 (2026-12-04): "Later" gains a signed TapeTyper.exe.
 - v7.31 (2026-12-03): a small change may be a patch version, as in CONTRIBUTING.md.
 - v7.26 to v7.30 (2026-12-03): ready for the public repository: decisions give their reasons without who made them; no references to unpublished documents; no milestones section (the versioning rule is at the top, v1.0.0 without fixed goals); "Later" unnumbered before "Not planned"; Risks (now section 10) became "Known limitations and open questions", eight items numbered anew; history notes ("it was …", "as before", dates) removed throughout; the changelog condensed.
 - v7.20 to v7.25 (2026-12-03): New list… (Ctrl+N) and Ctrl+P; the window opens at its last size and place; the caret stays steady with animations off; "All printed" and the question before more than 2 m of tape (sections 2, 4, 7, 8, 9). "Later" gains Find, a date placeholder, sorting and three maybes. The file is now `docs/plan.md`, and "Not in v1" is "Not planned", split as in CONTRIBUTING.md.
