@@ -54,6 +54,9 @@ npm run check:pipeline   # the CLI contract against a real ptouch.exe (PTOUCH_EX
 
 - Run `npm test` and `npm run typecheck` after every change, `npm run check:app` before a
   pull request.
+- GitHub runs `npm test` and `npm run typecheck` on Windows with Node 22 for every pull
+  request and every push to main (`.github/workflows/ci.yml`; changes to only docs and
+  images are skipped). `check:app` needs a desktop session, so it is not part of that.
 - No printer needed: see "Without a printer" below.
 - A timing check (typing speed, background rendering) can fail on a busy machine, for
   example with a second copy of the app running. Rerun it once; if it passes, it was that.

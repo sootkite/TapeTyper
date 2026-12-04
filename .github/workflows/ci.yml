@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Tests and typecheck on every push to main and every pull request (CONTRIBUTING.md, "Checks").
+# check:app needs a desktop session and stays a local check.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'assets/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'assets/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'   # the tests and the typecheck do not start Electron
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'                 # the oldest version the README names (22.18 or newer)
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
